@@ -1,0 +1,42 @@
+{
+  "name": "speed-challenge-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hardhat backend for SpeedChallenge DApp using FHEVM (Zama pattern)",
+  "scripts": {
+    "clean": "rimraf artifacts cache deployments types",
+    "build": "hardhat compile",
+    "compile": "hardhat compile",
+    "deploy:localhost": "hardhat --network localhost deploy",
+    "deploy:sepolia": "hardhat --network sepolia deploy",
+    "deploy:sepolia:export": "hardhat --network sepolia deploy && npm run export-frontend",
+    "export-frontend": "ts-node ./scripts/export-frontend.ts",
+    "start-node": "node ./scripts/start-node.cjs"
+  },
+  "devDependencies": {
+    "@fhevm/hardhat-plugin": "0.3.0-1",
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.8",
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "@nomicfoundation/hardhat-verify": "^2.0.10",
+    "@typechain/ethers-v6": "^0.5.1",
+    "@typechain/hardhat": "^9.1.0",
+    "@types/node": "^20.12.12",
+    "@zama-fhe/relayer-sdk": "0.3.0-5",
+    "ethers": "^6.12.1",
+    "hardhat": "^2.22.6",
+    "hardhat-deploy": "^0.12.3",
+    "hardhat-gas-reporter": "^2.2.1",
+    "rimraf": "^5.0.5",
+    "solidity-coverage": "^0.8.12",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "@fhevm/solidity": "0.9.1",
+    "@openzeppelin/contracts": "^5.0.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+
